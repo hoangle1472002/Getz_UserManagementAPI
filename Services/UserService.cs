@@ -41,6 +41,11 @@ namespace UserManagementAPI.Services
             return user != null ? MapToUserResponseDto(user) : null;
         }
 
+        /// <summary>
+        /// Creates a new user with password hashing and email uniqueness validation
+        /// </summary>
+        /// <param name="createUserDto">User creation data</param>
+        /// <returns>Created user response</returns>
         public async Task<UserResponseDto> CreateUserAsync(CreateUserDto createUserDto)
         {
             if (await _userRepository.EmailExistsAsync(createUserDto.Email))
