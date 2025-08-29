@@ -13,7 +13,7 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new() { Title = "User Management API", Version = "v1" });
 });
 
-// Add FluentValidation
+// Add FluentValidation for input validation
 builder.Services.AddValidatorsFromAssemblyContaining<CreateUserDtoValidator>();
 
 // Add repositories
